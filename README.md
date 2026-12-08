@@ -29,3 +29,7 @@ I created a reusable `PostActions` widget in `post_actions.dart`. Each post kept
 For Lab Activity 2A, I updated my Flutter app, InTeyvat, to show 10 posts and 20 notifications. I stored the details in lists so I could add new entries without writing the same layout each time. Each post had its own date and like count. Venti’s post showed only text, while Rex Lapis’s post also showed a picture.
 
 One challenge was making the title match the tab I opened. I fixed this by using the selected tab to update the title when I tapped an icon or swiped between Home, Notifications, and Profile. I also chose navy, violet, and peach (UXITANCE 4 in Color Palette Sample). This is so that i can match the color with the actual game that I play which is Genshin Impact.
+
+## Lab Activity 3
+
+For this activity, I built my profile screen with Posts, About, and Photos tabs. I reused PostCard from the newsfeed to display wall posts, added support for local and online images with a fallback icon for missing avatars, and used GridView.builder to display my photos in two columns. One challenge was that the emulator still showed my old profile even after I created the new screen. I fixed this by replacing the old profile layout in HomeScreen with ProfileScreen(). This helped me understand how the bottom navigation connects each tab to the widget it displays.

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -32,7 +33,8 @@ class NewsFeedScreen extends StatelessWidget {
     ),
     (
       userName: 'Kaeya',
-      postContent: 'Quiet patrol tonight. Even the slimes took the evening off.',
+      postContent:
+          'Quiet patrol tonight. Even the slimes took the evening off.',
       date: 'December 4',
       numOfLikes: 8,
       profileImage: 'assets/images/profile_kaeya.jpg',
@@ -60,7 +62,7 @@ class NewsFeedScreen extends StatelessWidget {
       date: 'December 7',
       numOfLikes: 18,
       profileImage: null,
-      postImage: null,
+      postImage: 'assets/images/wangshu_inn_view.jpg',
     ),
     (
       userName: 'Hu Tao',
@@ -96,7 +98,7 @@ class NewsFeedScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         final post = posts[index];
 
-        return NewsFeedCard(
+        return PostCard(
           userName: post.userName,
           postContent: post.postContent,
           date: post.date,

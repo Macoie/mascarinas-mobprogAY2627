@@ -4,6 +4,7 @@ import '../constants.dart';
 import '../screens/newsfeed_screen.dart';
 import '../widgets/custom_text.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -23,7 +24,7 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: FB_TEXT_COLOR_WHITE,
         elevation: 2,
         title: CustomText(
-          text: const ['InTeyvat', 'Notifications', 'Profile'][_selectedIndex],
+          text: const ['InTeyvat', 'Notifications', 'Menma'][_selectedIndex],
           fontSize: ScreenUtil().setSp(25),
           color: FB_PRIMARY,
         ),
@@ -33,22 +34,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsFeedScreen(),
           NotificationScreen(),
-          Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              CircleAvatar(
-                radius: 44,
-                backgroundImage: AssetImage('assets/images/profile_traveler.jpg'),
-              ),
-              SizedBox(height: 12),
-              Text(
-                'Menma',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-              ),
-            ],
-          ),
-        ),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {

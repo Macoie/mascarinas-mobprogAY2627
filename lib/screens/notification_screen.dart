@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../widgets/notification.dart' as notif;
+
+import '../widgets/custom_info.dart' as notif;
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -8,16 +9,28 @@ class NotificationScreen extends StatelessWidget {
   static const notifications = [
     (name: 'Venti', post: 'A new song', description: 'At Windrise'),
     (name: 'Rex Lapis', post: 'Lantern Rite', description: 'In Liyue Harbor'),
-    (name: 'Amber', post: 'Gliding practice', description: 'Near the city gates'),
+    (
+      name: 'Amber',
+      post: 'Gliding practice',
+      description: 'Near the city gates',
+    ),
     (name: 'Kaeya', post: 'Evening patrol', description: 'In Mondstadt'),
     (name: 'Lisa', post: 'Reading list', description: 'At the library'),
     (name: 'Jean', post: 'Daily briefing', description: 'At headquarters'),
-    (name: 'Xiangling', post: 'A new recipe', description: 'At Wanmin Restaurant'),
+    (
+      name: 'Xiangling',
+      post: 'A new recipe',
+      description: 'At Wanmin Restaurant',
+    ),
     (name: 'Xiao', post: 'Night watch', description: 'At Wangshu Inn'),
     (name: 'Hu Tao', post: 'A little poem', description: 'On Wuwang Hill'),
     (name: 'Ganyu', post: 'Morning walk', description: 'In Liyue'),
     (name: 'Beidou', post: 'Setting sail', description: 'Aboard the Alcor'),
-    (name: 'Ningguang', post: 'Harbor view', description: 'From the Jade Chamber'),
+    (
+      name: 'Ningguang',
+      post: 'Harbor view',
+      description: 'From the Jade Chamber',
+    ),
     (name: 'Kazuha', post: 'Autumn leaves', description: 'Along the coast'),
     (name: 'Ayaka', post: 'Festival plans', description: 'In Inazuma'),
     (name: 'Yoimiya', post: 'Firework test', description: 'On the beach'),
@@ -37,8 +50,13 @@ class NotificationScreen extends StatelessWidget {
         itemBuilder: (context, index) {
           final item = notifications[index];
 
-          return notif.Notification(
+          return notif.CustomInformation(
             name: item.name,
+            imageUrl: switch (item.name) {
+              'Venti' => 'assets/images/ventipfpgoofy.jpg',
+              'Amber' => 'assets/images/profile_amber.jpg',
+              _ => null,
+            },
             post: item.post,
             description: item.description,
           );

@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'custom_text.dart';
 import 'post_actions.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -11,15 +12,26 @@ class NewsFeedCard extends StatelessWidget {
   final String? postImage;
   final String? profileImage;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
     this.numOfLikes = 0,
-    this.postImage,
-    this.profileImage,
+    String? postImage,
+    String? imageUrl,
+    String? profileImage,
+    String? profileImageUrl,
     required this.date,
-  });
+  }) : postImage = imageUrl ?? postImage,
+       profileImage = profileImageUrl ?? profileImage;
+
+  ImageProvider? _image(String? source) {
+    final path = source?.trim();
+    if (path == null || path.isEmpty) return null;
+    final scheme = Uri.tryParse(path)?.scheme;
+    if (scheme == 'http' || scheme == 'https') return NetworkImage(path);
+    return AssetImage(path);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,14 +47,11 @@ class NewsFeedCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 18,
-                  foregroundImage: profileImage == null
-                      ? null
-                      : AssetImage(profileImage!),
+                  foregroundImage: _image(profileImage),
+
                   child: const Icon(Icons.person),
                 ),
-                SizedBox(
-                  width: ScreenUtil().setWidth(10),
-                ),
+                SizedBox(width: ScreenUtil().setWidth(10)),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -61,9 +70,7 @@ class NewsFeedCard extends StatelessWidget {
                           fontSize: ScreenUtil().setSp(12),
                           color: Colors.grey,
                         ),
-                        SizedBox(
-                          width: ScreenUtil().setWidth(3),
-                        ),
+                        SizedBox(width: ScreenUtil().setWidth(3)),
                         Icon(
                           Icons.public,
                           color: Colors.grey,
@@ -87,11 +94,13 @@ class NewsFeedCard extends StatelessWidget {
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
 
-            if (postImage != null)
-              Image.asset(
-                postImage!,
+            if (_image(postImage) case final provider?)
+              Image(
+                image: provider,
                 width: double.infinity,
                 fit: BoxFit.fitWidth,
+                errorBuilder: (_, error, stack) =>
+                    const Icon(Icons.broken_image_outlined),
               ),
 
             // CHANGED: Enhancement 3. This replaces the old buttons and comment box.
@@ -102,3 +111,5 @@ class NewsFeedCard extends StatelessWidget {
     );
   }
 }
+
+typedef NewsFeedCard = PostCard;
