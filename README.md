@@ -33,3 +33,7 @@ One challenge was making the title match the tab I opened. I fixed this by using
 ## Lab Activity 3
 
 For this activity, I built my profile screen with Posts, About, and Photos tabs. I reused PostCard from the newsfeed to display wall posts, added support for local and online images with a fallback icon for missing avatars, and used GridView.builder to display my photos in two columns. One challenge was that the emulator still showed my old profile even after I created the new screen. I fixed this by replacing the old profile layout in HomeScreen with ProfileScreen(). This helped me understand how the bottom navigation connects each tab to the widget it displays.
+
+## Lab Activity 4 
+
+I found this activity easier than the previous labs because I could reuse the post cards and notifications I had already built. I connected both to the same detail screen and updated the Like button so tapping it again removed my like. The main issue I ran into was Venti’s profile picture showing up as a large post photo. I fixed it by passing the image through profileImageUrl, which placed it beside his name.
