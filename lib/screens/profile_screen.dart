@@ -36,7 +36,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         decoration: BoxDecoration(
                           color: Colors.grey[300],
                           image: const DecorationImage(
-                            image: AssetImage('assets/images/genshinimpactcover.jpg'),
+                            image: AssetImage(
+                              'assets/images/genshinimpactcover.jpg',
+                            ),
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -80,7 +82,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         CustomText(
-                          text: 'Menma',
+                          text: 'Marcus Antonius B. Mascarinas',
                           fontWeight: FontWeight.bold,
                           fontSize: ScreenUtil().setSp(20),
                           color: Colors.black,
@@ -182,14 +184,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return ListView(
       children: [
         PostCard(
-          userName: 'Menma',
+          userName: 'Marcus Antonius B. Mascarinas',
           postContent: 'Hello Teyvat!',
           numOfLikes: 6,
           date: 'December 5',
           profileImageUrl: 'assets/images/profile_traveler.jpg',
         ),
         PostCard(
-          userName: 'Menma',
+          userName: 'Marcus Antonius B. Mascarinas',
           postContent: 'Me and my emergency food supply.',
           numOfLikes: 35,
           date: 'December 5',
@@ -197,7 +199,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           profileImageUrl: 'assets/images/profile_traveler.jpg',
         ),
         PostCard(
-          userName: 'Menma',
+          userName: 'Marcus Antonius B. Mascarinas',
           postContent: 'A favorite moment from Liyue.',
           numOfLikes: 42,
           date: 'December 5',
@@ -232,7 +234,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       'profile_paimon.jpg',
       'travelerandpaimon.jpg',
       'LIYUE PRETTY.jpg',
-      'genshinimpactcover.jpg'
+      'genshinimpactcover.jpg',
     ];
     return GridView.builder(
       padding: const EdgeInsets.all(16),

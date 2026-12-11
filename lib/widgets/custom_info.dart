@@ -1,77 +1,123 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../screens/detail_screen.dart';
 import 'custom_text.dart';
 
 class CustomInformation extends StatelessWidget {
+  final String name;
+  final String post;
+  final String description;
+  final Widget? icon;
+  final String? profileImageUrl;
+  final String? imageUrl;
+  final String date;
+  final int numOfLikes;
+  final bool atProfile;
+
   const CustomInformation({
     super.key,
     required this.name,
     required this.post,
     required this.description,
-    this.imageUrl,
     this.icon,
+    this.profileImageUrl,
+    this.imageUrl,
+    this.date = '',
+    this.numOfLikes = 0,
+    this.atProfile = false,
   });
-
-  final String? imageUrl;
-  final Widget? icon;
-  final String name;
-  final String post;
-  final String description;
 
   @override
   Widget build(BuildContext context) {
-    final size = ScreenUtil().setSp(50);
-    final fallback = icon ?? Icon(Icons.person, size: size);
-    final path = imageUrl?.trim() ?? '';
-    Widget leading = fallback;
-    if (path.isNotEmpty) {
-      final scheme = Uri.tryParse(path)?.scheme;
-      final ImageProvider provider = scheme == 'http' || scheme == 'https'
-          ? NetworkImage(path)
-          : AssetImage(path);
-      leading = Image(
-        image: provider,
-        width: size,
-        height: size,
-        fit: BoxFit.cover,
-        errorBuilder: (_, error, stack) => fallback,
-      );
-    }
-    return Container(
-      padding: EdgeInsets.all(ScreenUtil().setSp(15)),
-      child: Row(
-        children: [
-          leading,
-          SizedBox(width: ScreenUtil().setWidth(10)),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CustomText(
-                text: name,
-                fontSize: ScreenUtil().setSp(20),
-                color: Colors.black,
-                fontWeight: FontWeight.w800,
+    // Lab 3 About entries can supply their picture through imageUrl.
+    final avatar = (profileImageUrl ?? (atProfile ? imageUrl : null) ?? '')
+        .trim();
+    final fallback = icon ?? const Icon(Icons.person);
+    final avatarSize = ScreenUtil().setSp(45);
+
+    return InkWell(
+      onTap: atProfile
+          ? null
+          : () {
+              Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (context) => DetailScreen(
+                    userName: name,
+                    postContent: description,
+                    date: date,
+                    numOfLikes: numOfLikes,
+                    imageUrl: imageUrl ?? '',
+                    profileImageUrl: profileImageUrl ?? '',
+                  ),
+                ),
+              );
+            },
+      child: Padding(
+        padding: EdgeInsets.all(ScreenUtil().setSp(15)),
+        child: Row(
+          children: [
+            if (avatar.isEmpty)
+              SizedBox.square(
+                dimension: avatarSize,
+                child: Center(child: fallback),
+              )
+            else
+              ClipOval(
+                child: avatar.startsWith('assets/')
+                    ? Image.asset(
+                        avatar,
+                        width: avatarSize,
+                        height: avatarSize,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => fallback,
+                      )
+                    : Image.network(
+                        avatar,
+                        width: avatarSize,
+                        height: avatarSize,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => fallback,
+                      ),
               ),
-              CustomText(
-                text: 'Posted: $post',
-                fontSize: ScreenUtil().setSp(13),
-                color: Colors.black,
+            SizedBox(width: ScreenUtil().setWidth(10)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomText(
+                    text: name,
+                    fontSize: ScreenUtil().setSp(20),
+                    color: Colors.black,
+                    fontWeight: FontWeight.w800,
+                  ),
+                  CustomText(
+                    text: atProfile ? post : 'Posted: $post',
+                    fontSize: ScreenUtil().setSp(13),
+                    color: Colors.black,
+                  ),
+                  CustomText(
+                    text: description,
+                    fontSize: ScreenUtil().setSp(12),
+                    color: Colors.black,
+                    fontStyle: FontStyle.italic,
+                  ),
+                  if (date.isNotEmpty) ...[
+                    SizedBox(height: ScreenUtil().setHeight(5)),
+                    CustomText(
+                      text: date,
+                      fontSize: ScreenUtil().setSp(12),
+                      color: Colors.grey.shade400,
+                    ),
+                  ],
+                ],
               ),
-              CustomText(
-                text: description,
-                fontSize: ScreenUtil().setSp(12),
-                color: Colors.black,
-                fontStyle: FontStyle.italic,
-              ),
-            ],
-          ),
-          const Spacer(),
-          const Icon(Icons.more_horiz),
-        ],
+            ),
+            const Icon(Icons.more_horiz),
+          ],
+        ),
       ),
     );
   }
 }
-
-typedef Notification = CustomInformation;

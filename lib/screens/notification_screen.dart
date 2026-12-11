@@ -52,13 +52,23 @@ class NotificationScreen extends StatelessWidget {
 
           return notif.CustomInformation(
             name: item.name,
-            imageUrl: switch (item.name) {
-              'Venti' => 'assets/images/ventipfpgoofy.jpg',
-              'Amber' => 'assets/images/profile_amber.jpg',
-              _ => null,
-            },
             post: item.post,
             description: item.description,
+
+            // Lab 4A — Enhancement 2: Pass the portrait to the circular avatar.
+            profileImageUrl: switch (item.name) {
+              'Venti' => 'assets/images/ventipfpgoofy.jpg',
+              'Rex Lapis' => 'assets/images/zhonglipfp.png',
+              'Amber' => 'assets/images/profile_amber.jpg',
+              'Kaeya' => 'assets/images/profile_kaeya.jpg',
+              'Lisa' => 'assets/images/profile_lisa.jpg',
+              'Xiangling' => 'assets/images/profile_xiangling.jpg',
+              'Beidou' => 'assets/images/profile_beidou.jpg',
+              'Paimon' => 'assets/images/profile_paimon.jpg',
+
+              // An empty path tells CustomInformation to show the person icon.
+              _ => '',
+            },
           );
         },
         separatorBuilder: (context, index) => const Divider(height: 1),

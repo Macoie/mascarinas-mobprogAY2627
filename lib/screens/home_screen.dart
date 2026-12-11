@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../constants.dart';
 import '../screens/newsfeed_screen.dart';
 import '../widgets/custom_text.dart';
@@ -24,7 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: FB_TEXT_COLOR_WHITE,
         elevation: 2,
         title: CustomText(
-          text: const ['InTeyvat', 'Notifications', 'Menma'][_selectedIndex],
+          text: const ['InTeyvat', 'Notifications', 'Profile'][_selectedIndex],
           fontSize: ScreenUtil().setSp(25),
           color: FB_PRIMARY,
         ),
@@ -47,20 +48,14 @@ class _HomeScreenState extends State<HomeScreen> {
         showUnselectedLabels: false,
         onTap: _onTappedBar,
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
-      
+
         selectedItemColor: FB_PRIMARY,
         currentIndex: _selectedIndex,
       ),
